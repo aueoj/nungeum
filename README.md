@@ -34,9 +34,23 @@ pip install pillow
 git clone https://github.com/aueoj/nungeum.git
 ```
 
+macOS, Linux
+
 ```bash
 mkdir -p ~/.claude/skills && cp -r nungeum/skills/nungeum ~/.claude/skills/
 ```
+
+Windows PowerShell (한 줄씩 실행)
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+```
+
+```powershell
+Copy-Item -Recurse -Force .\nungeum\skills\nungeum "$HOME\.claude\skills\"
+```
+
+Windows에서는 `python3` 대신 `python`으로 실행돼요. Claude Code가 알아서 맞춰 쓰지만, 직접 실행할 때는 바꿔 주세요.
 
 ## 사용
 
