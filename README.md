@@ -72,3 +72,7 @@ node skills/nungeum/scripts/scrape.js https://dev.example.com out 1440 768 320
 - canvas로 그린 글자는 값을 잴 수 없어요
 - 로그인이 필요한 화면은 아직 지원하지 않아요
 - 모집 기간처럼 서버 데이터를 바꿔야 보이는 상태는 직접 만들어야 확인할 수 있어요
+
+## 라이선스
+
+MIT
