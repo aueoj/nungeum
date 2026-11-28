@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>눈금 테스트 페이지</title>
+<style>
+  body { margin: 0; background: #111; color: #FCFCFC; font-family: Arial, sans-serif; }
+  header { height: 80px; display: flex; gap: 24px; align-items: center; padding: 0 40px; }
+  header a { color: #FCFCFC; font-size: 18px; font-weight: 500; text-decoration: none; }
+  .hero { height: 1200px; padding: 200px 40px 0; }
+  .hero p span { font-size: 20px; font-weight: 600; line-height: 30px; color: #808087; }
+  section { padding: 80px 40px; min-height: 500px; }
+  .label { font-size: 14px; line-height: 22px; color: #98FAE1; }
+  h2 { font-size: 40px; font-weight: 700; line-height: 56px; letter-spacing: -0.8px; margin: 8px 0 24px; }
+  .fade { opacity: 0; transition: opacity .3s; }
+  .fade.in { opacity: 1; }
+  .stat-label { font-size: 14px; line-height: 22px; color: #C3C3C6; letter-spacing: -0.4px; }
+  .hidden-copy { display: none; }
+</style>
+</head>
+<body>
+  <header><a href="#">소개</a><a href="#">프로젝트</a><a href="#">모집 안내</a></header>
+  <div class="hero">
+    <p id="intro"></p>
+  </div>
+  <section class="fade">
+    <div class="label">Records</div>
+    <h2>38기 활동 레코드</h2>
+    <p class="stat-label">운영 기간</p>
+    <p class="hidden-copy">숨겨진 문구</p>
+  </section>
+  <div id="lazy"></div>
+  <script>
+    // 글자마다 span으로 감싼 소개 문구
+    const intro = document.getElementById('intro');
+    '전국 최대 규모의 대학생 연합 IT 벤처 창업 동아리'.split('').forEach(ch => {
+      const s = document.createElement('span'); s.textContent = ch; intro.appendChild(s);
+    });
+    // 화면에 들어오면 나타나는 섹션
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')));
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+    // 스크롤해야 붙는 섹션
+    const lazy = document.getElementById('lazy');
+    const io2 = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting || lazy.childElementCount) return;
+      lazy.innerHTML = '<section><div class="label">Experience</div><h2>SOPT만의 경험</h2><p class="stat-label">늦게 붙는 문구</p></section>';
+    });
+    io2.observe(lazy);
+  </script>
+</body>
+</html>

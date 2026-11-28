@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>눈금</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/32.png" alt="" width="20" height="20"><span>눈금</span></div>
+    <button type="button" class="ghost" id="open-setup">피그마 토큰</button>
+  </header>
+
+  <section id="setup" class="card" hidden aria-labelledby="setup-title">
+    <h1 id="setup-title">피그마를 연결해 주세요</h1>
+    <p class="muted">시안 값을 읽으려면 피그마 개인 토큰이 필요해요. 처음 한 번만 넣으면 돼요.</p>
+    <ol class="steps">
+      <li>피그마에서 왼쪽 위 계정 메뉴 &gt; <b>Settings</b> &gt; <b>Security</b>로 가요</li>
+      <li><b>Personal access tokens</b>에서 새 토큰을 만들어요. 권한은 <b>File content</b> 읽기만 있으면 돼요</li>
+      <li>만든 토큰을 아래에 붙여 넣어요</li>
+    </ol>
+    <label for="token">개인 토큰</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="figd_로 시작하는 값">
+    <div class="row">
+      <button type="button" class="primary" id="save-token">저장하기</button>
+      <button type="button" class="ghost" id="cancel-setup" hidden>닫기</button>
+    </div>
+    <p class="note">토큰은 이 브라우저에만 저장되고, 피그마 API(api.figma.com)에만 보내요.</p>
+  </section>
+
+  <main id="main" hidden>
+    <form id="run-form" class="card" novalidate>
+      <label for="link">비교할 피그마 프레임 링크</label>
+      <input id="link" type="url" spellcheck="false" placeholder="https://www.figma.com/design/...?node-id=1-2">
+      <p class="hint">피그마에서 프레임을 선택하고 오른쪽 클릭 &gt; <b>Copy link to selection</b>으로 복사해요</p>
+      <button type="submit" class="primary" id="run">이 화면과 비교하기</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="pick" class="card" hidden aria-labelledby="pick-title">
+      <h2 id="pick-title">어느 프레임과 비교할까요?</h2>
+      <p class="muted">링크가 페이지 전체를 가리켜요. 지금 화면에 맞는 프레임을 골라 주세요.</p>
+      <div id="pick-list" class="pick-list"></div>
+    </section>
+
+    <section id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title" class="sr-only">비교 결과</h2>
+      <div id="width-check" class="width-check" hidden></div>
+
+      <div class="tally" role="group" aria-label="결과 거르기">
+        <button type="button" class="tally-btn" data-filter="diff" aria-pressed="true"><span class="n" id="n-diff">0</span><span>다름</span></button>
+        <button type="button" class="tally-btn" data-filter="missing" aria-pressed="false"><span class="n" id="n-missing">0</span><span>사이트에 없음</span></button>
+        <button type="button" class="tally-btn" data-filter="match" aria-pressed="false"><span class="n" id="n-match">0</span><span>같음</span></button>
+      </div>
+
+      <div class="overlay-ctl card">
+        <label class="switch"><input type="checkbox" id="overlay-on"><span>시안 겹쳐 보기</span></label>
+        <label class="range" for="overlay-op"><span class="sr-only">겹친 시안 투명도</span>
+          <input type="range" id="overlay-op" min="10" max="90" step="5" value="50" disabled>
+          <output id="overlay-val" for="overlay-op">50%</output>
+        </label>
+      </div>
+
+      <ul id="list" class="list"></ul>
+
+      <div class="row foot">
+        <button type="button" class="ghost" id="copy">결과 복사</button>
+        <button type="button" class="ghost" id="rerun">다시 재기</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/compare.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
